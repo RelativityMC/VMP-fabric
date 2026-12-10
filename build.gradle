@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version '1.17-SNAPSHOT'
+	id 'net.fabricmc.fabric-loom-remap' version '1.19-SNAPSHOT'
 	id 'maven-publish'
 	id 'com.gradleup.shadow' version '9.2.1'
 	id 'me.modmuss50.mod-publish-plugin' version "2.0.0-beta.2"

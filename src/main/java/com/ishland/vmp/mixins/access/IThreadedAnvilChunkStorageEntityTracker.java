@@ -22,4 +22,7 @@ public interface IThreadedAnvilChunkStorageEntityTracker {
     @Invoker
     int invokeGetMaxTrackDistance();
 
+    @Accessor
+    void setDirty(boolean value);
+
 }

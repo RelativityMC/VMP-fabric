@@ -17,7 +17,7 @@ public abstract class MixinEntityTrackerEntry implements EntityTrackerEntryExten
 
     @Shadow @Final private TickInterval tickInterval;
 
-    @Shadow public abstract void tick();
+    @Shadow public abstract void update();
 
     @Shadow protected abstract void syncEntityData();
 
@@ -30,7 +30,7 @@ public abstract class MixinEntityTrackerEntry implements EntityTrackerEntryExten
         this.trackingTick = this.tickInterval.getNextTrackingTick(this.trackingTick);
         this.updatesWithoutVehicle = 1 << 16;
         this.entity.velocityDirty = true;
-        this.tick();
+        this.update();
     }
 
     @Override

@@ -229,10 +229,7 @@ public class NearbyEntityTracking {
             if (bl) {
                 entityTracker.updateTrackedStatus(players);
                 ((IThreadedAnvilChunkStorageEntityTracker) entityTracker).setTrackedSection(chunkSectionPos2);
-            }
-
-            if (bl || this.ticketManager.shouldTickEntities(chunkSectionPos2.toChunkPos().toLong())) {
-                ((EntityTrackerExtension) entityTracker).tryTick();
+                ((IThreadedAnvilChunkStorageEntityTracker) entityTracker).setDirty(true);
             }
         }
 
@@ -242,10 +239,12 @@ public class NearbyEntityTracking {
     }
 
     private void handleTracker(ServerPlayerEntity player, boolean isPlayerPositionUpdated, ServerChunkLoadingManager.EntityTracker entityTracker) {
-        final ChunkSectionPos trackedPos = ((IThreadedAnvilChunkStorageEntityTracker) entityTracker).getTrackedSection();
-        if (trackerTickList.add(entityTracker) && this.ticketManager.shouldTickEntities(ChunkPos.toLong(trackedPos.getSectionX(), trackedPos.getSectionZ()))) {
-            tryTickTracker(entityTracker);
-        }
+//        final ChunkSectionPos trackedPos = ((IThreadedAnvilChunkStorageEntityTracker) entityTracker).getTrackedSection();
+//        if (trackerTickList.add(entityTracker) && this.ticketManager.shouldTickEntities(ChunkPos.toLong(trackedPos.getSectionX(), trackedPos.getSectionZ()))) {
+//            tryTickTracker(entityTracker);
+//        }
+        trackerTickList.add(entityTracker);
+        ((IThreadedAnvilChunkStorageEntityTracker) entityTracker).setDirty(true);
         if (isPlayerPositionUpdated || ((EntityTrackerExtension) entityTracker).isPositionUpdated()) {
             tryUpdateTracker(entityTracker, player);
         }

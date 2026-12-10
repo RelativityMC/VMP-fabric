@@ -28,8 +28,6 @@
     "entity.move_zero_velocity.MixinEntity",
     "entitytracker.MixinThreadedAnvilChunkStorage",
     "entitytracker.MixinThreadedAnvilChunkStorageEntityTracker",
-    "general.biome_access.fast_chunk_access.MixinWorldView",
-    "general.collections.MixinTypeFilterableList",
     "general.no_locking.MixinPalettedContainer",
     "general.spawn_density_cap.MixinSpawnDensityCapperDensityCap",
     "networking.avoid_deadlocks.MixinClientConnection",

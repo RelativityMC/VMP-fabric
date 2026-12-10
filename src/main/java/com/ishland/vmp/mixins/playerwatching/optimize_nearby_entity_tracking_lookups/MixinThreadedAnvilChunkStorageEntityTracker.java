@@ -80,7 +80,7 @@ public abstract class MixinThreadedAnvilChunkStorageEntityTracker implements Ent
     @Override
     public void tryTick() {
         this.trackedSection = ChunkSectionPos.from(this.entity);
-        this.entry.tick();
+        this.entry.update();
     }
 
     @Inject(method = "updateTrackedStatus(Lnet/minecraft/server/network/ServerPlayerEntity;)V", at = @At(value = "INVOKE", target = "Ljava/util/Set;add(Ljava/lang/Object;)Z", shift = At.Shift.BEFORE))
