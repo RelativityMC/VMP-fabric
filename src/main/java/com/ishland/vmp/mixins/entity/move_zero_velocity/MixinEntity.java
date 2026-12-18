@@ -15,12 +15,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinEntity {
 
     @Shadow private Box boundingBox;
+    @Shadow protected Vec3d movementMultiplier;
     @Unique
     private boolean vmp$boundingBoxChanged = false;
 
     @Inject(method = "move", at = @At("HEAD"), cancellable = true)
     private void onMove(MovementType movementType, Vec3d movement, CallbackInfo ci) {
-        if (this.vmp$boundingBoxChanged && movement.equals(Vec3d.ZERO)) {
+        if (this.vmp$boundingBoxChanged && movement.equals(Vec3d.ZERO) && this.movementMultiplier.equals(Vec3d.ZERO)) {
             ci.cancel();
             this.vmp$boundingBoxChanged = false;
         }
