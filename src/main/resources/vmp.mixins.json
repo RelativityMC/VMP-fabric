@@ -31,7 +31,6 @@
     "chunk.loading.commands.MixinSpreadPlayersCommand",
     "chunk.loading.commands.MixinTeleportCommand",
     "chunk.ticking.MixinServerWorld",
-    "entity.move_zero_velocity.MixinEntity",
     "entitytracker.MixinThreadedAnvilChunkStorage",
     "entitytracker.MixinThreadedAnvilChunkStorageEntityTracker",
     "general.biome_access.MixinBiomeAccess",
